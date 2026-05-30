@@ -1,0 +1,79 @@
+@model TiendaOnline.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle Producto";
+}
+
+<div class="page-header">
+    <h1>@Model.Nombre</h1>
+    <p>Detalle del producto <span class="badge badge-muted">@Model.Codigo</span></p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion</h3>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-secondary btn-sm">Editar</a>
+        </div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Codigo</div>
+                    <div class="detail-value"><span class="badge badge-muted">@Model.Codigo</span></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Categoria</div>
+                    <div class="detail-value"><span class="badge badge-info">@(Model.Categoria ?? "-")</span></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Precio</div>
+                    <div class="detail-value" style="font-size:1.25rem;">$@Model.Precio.ToString("N2")</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Stock</div>
+                    <div class="detail-value">
+                        @{
+                            var cls = Model.Stock > 20 ? "badge-success" : Model.Stock > 5 ? "badge-warning" : "badge-danger";
+                        }
+                        <span class="badge @cls">@Model.Stock unidades</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Creado</div>
+                    <div class="detail-value">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Actualizado</div>
+                    <div class="detail-value">@Model.FechaActualizacion.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.Descripcion))
+            {
+                <div class="separator"></div>
+                <div class="detail-label" style="margin-bottom:0.5rem;">Descripcion</div>
+                <p style="color:var(--text-muted);font-size:0.9rem;">@Model.Descripcion</p>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>Imagen</h3></div>
+        <div class="card-body" style="text-align:center;">
+            @if (Model.ImagenUrl != null)
+            {
+                <img src="@Model.ImagenUrl" class="product-img-lg" />
+            }
+            else
+            {
+                <div class="empty-state">
+                    <h3>Sin imagen</h3>
+                    <p>Este producto no tiene imagen asignada</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div style="margin-top:1rem;">
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>

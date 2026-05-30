@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.Views.TiendaOnline.NoServerModal"
+             Title="Sin conexion"
+             BackgroundColor="{StaticResource Background}"
+             NavigationPage.HasNavigationBar="True"
+             Shell.NavBarIsVisible="True">
+
+    <VerticalStackLayout Spacing="20" VerticalOptions="Center" Padding="30">
+
+        <Frame BackgroundColor="{StaticResource PastelPink}"
+               CornerRadius="60"
+               WidthRequest="120"
+               HeightRequest="120"
+               Padding="0"
+               HasShadow="True"
+               BorderColor="Transparent"
+               HorizontalOptions="Center">
+            <Label Text="&#x26A0;"
+                   FontSize="50"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Frame>
+
+        <Label Text="Servidor no disponible"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="{StaticResource TextPrimary}"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"/>
+
+        <Label Text="No se pudo conectar con la API de TiendaOnline. Asegurate de que el servidor este ejecutandose."
+               FontSize="14"
+               TextColor="{StaticResource TextSecondary}"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"/>
+
+        <Frame BackgroundColor="{StaticResource Surface}"
+               CornerRadius="12"
+               Padding="15"
+               HasShadow="False"
+               BorderColor="{StaticResource Gray200}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Puertos configurados:"
+                       FontSize="12"
+                       TextColor="{StaticResource TextLight}"/>
+                <Label Text="HTTPS: https://0.0.0.0:7112"
+                       FontSize="13"
+                       TextColor="{StaticResource TextPrimary}"
+                       FontAttributes="Bold"/>
+                <Label Text="HTTP:  http://0.0.0.0:5150"
+                       FontSize="13"
+                       TextColor="{StaticResource TextPrimary}"
+                       FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Reintentar conexion"
+                Clicked="OnRetryClicked"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="{StaticResource White}"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="52"
+                CornerRadius="26"/>
+
+        <Button Text="Volver"
+                Clicked="OnBackClicked"
+                BackgroundColor="{StaticResource Gray200}"
+                TextColor="{StaticResource TextPrimary}"
+                FontSize="14"
+                HeightRequest="48"
+                CornerRadius="24"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

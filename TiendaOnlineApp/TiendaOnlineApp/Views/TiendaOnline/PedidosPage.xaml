@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.Views.TiendaOnline.PedidosPage"
+             Title="Pedidos"
+             BackgroundColor="{StaticResource Background}">
+
+    <CollectionView ItemsSource="{Binding Pedidos}"
+                    Margin="15,10">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+        </CollectionView.ItemsLayout>
+        <CollectionView.Header>
+            <Frame BackgroundColor="{StaticResource PastelGreen}"
+                   CornerRadius="12"
+                   Padding="15"
+                   Margin="0,5"
+                   HasShadow="False"
+                   BorderColor="Transparent">
+                <Label Text="Historial de Pedidos"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"/>
+            </Frame>
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Frame BackgroundColor="{StaticResource White}"
+                       CornerRadius="14"
+                       Padding="14"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding CodigoPedido}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"/>
+                            <Frame BackgroundColor="{StaticResource PastelGreen}"
+                                   CornerRadius="8"
+                                   Padding="8,4"
+                                   HasShadow="False"
+                                   BorderColor="Transparent"
+                                   Grid.Column="1">
+                                <Label Text="{Binding Estado}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource TextPrimary}"/>
+                            </Frame>
+                        </Grid>
+                        <Label Text="{Binding NombreCliente}"
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"/>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding Items.Count, StringFormat='{0} productos'}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextLight}"/>
+                            <Label Text="{Binding Total, StringFormat='${0:F2}'}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   Grid.Column="1"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding FaltaPorPagar, StringFormat='Por pagar: ${0:F2}'}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource PastelPink}"/>
+                            <Label Text="{Binding Pagado, StringFormat='Pagado: ${0:F2}'}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource PastelGreen}"
+                                   Grid.Column="1"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource Primary}"
+                               HeightRequest="40"/>
+        </CollectionView.Footer>
+    </CollectionView>
+
+    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                       IsVisible="{Binding IsLoading}"
+                       Color="{StaticResource Primary}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+</ContentPage>

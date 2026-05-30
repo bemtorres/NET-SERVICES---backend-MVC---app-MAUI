@@ -1,0 +1,71 @@
+@model TiendaOnline.Models.Usuario
+
+@{
+    ViewData["Title"] = "Nuevo Usuario";
+}
+
+<div class="page-header">
+    <h1>Nuevo Usuario</h1>
+    <p>Registra un nuevo cliente</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-controller="Usuarios" asp-action="Create" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Nombre *</label>
+                    <input asp-for="Nombre" class="form-control" required placeholder="Nombre" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Apellido *</label>
+                    <input asp-for="Apellido" class="form-control" required placeholder="Apellido" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input asp-for="Email" class="form-control" required placeholder="correo@ejemplo.com" type="email" />
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Telefono *</label>
+                    <input asp-for="Telefono" class="form-control" required placeholder="5551234567" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Activo</label>
+                    <select name="Activo" class="form-control">
+                        <option value="true">Si</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Direccion *</label>
+                <input asp-for="Direccion" class="form-control" required placeholder="Direccion completa" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Avatar</label>
+                <input type="file" name="avatar" class="form-control" accept="image/*" />
+            </div>
+            <div class="separator"></div>
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Crear usuario</button>
+                <a href="/Usuarios" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const errors = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)
+        ));
+        if (errors.length > 0) {
+            errors.forEach(e => showToast(e, 'error'));
+        }
+    });
+</script>
+}

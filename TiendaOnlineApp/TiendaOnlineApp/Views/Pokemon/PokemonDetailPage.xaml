@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.Views.Pokemon.PokemonDetailPage"
+             Title="{Binding Name}"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="{Binding Id}"
+                   FontSize="16"
+                   TextColor="{StaticResource TextLight}"
+                   HorizontalOptions="Center"/>
+
+            <Frame CornerRadius="20"
+                   BackgroundColor="{StaticResource PastelYellow}"
+                   Padding="25"
+                   HasShadow="True"
+                   BorderColor="Transparent">
+                <Image Source="{Binding ImageUrl}"
+                       HeightRequest="220"
+                       Aspect="AspectFit"/>
+            </Frame>
+
+            <Label Text="{Binding Name}"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="{Binding Types}"
+                   FontSize="16"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalOptions="Center"/>
+
+            <Button Text="&#x1F50A; Play Cry"
+                    Command="{Binding PlayCryCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource White}"
+                    FontSize="16"
+                    HeightRequest="52"
+                    CornerRadius="26"/>
+
+            <WebView x:Name="CryWebView"
+                     IsVisible="False"
+                     HeightRequest="1"/>
+
+            <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,5"/>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Frame BackgroundColor="{StaticResource PastelGreen}"
+                       CornerRadius="14"
+                       Padding="15"
+                       HasShadow="False"
+                       BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Height"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding Height}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame BackgroundColor="{StaticResource PastelBlue}"
+                       CornerRadius="14"
+                       Padding="15"
+                       HasShadow="False"
+                       BorderColor="Transparent"
+                       Grid.Column="1">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Weight"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding Weight}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,5"/>
+
+            <Label Text="Base Stats"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"/>
+
+            <VerticalStackLayout Spacing="8">
+                <CollectionView ItemsSource="{Binding Stats}"
+                                HeightRequest="200">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="{StaticResource White}"
+                                   CornerRadius="10"
+                                   Padding="12"
+                                   Margin="0,4"
+                                   HasShadow="False"
+                                   BorderColor="{StaticResource Gray200}">
+                                <Grid ColumnDefinitions="90,*,50" ColumnSpacing="10">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource TextPrimary}"/>
+                                    <ProgressBar Progress="{Binding Progress}"
+                                                 Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 ProgressColor="{StaticResource Primary}"/>
+                                    <Label Text="{Binding BaseStat}"
+                                           Grid.Column="2"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           HorizontalOptions="End"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,5"/>
+
+            <Label Text="Abilities"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"/>
+
+            <Frame BackgroundColor="{StaticResource White}"
+                   CornerRadius="12"
+                   Padding="15"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray200}">
+                <Label Text="{Binding Abilities}"
+                       FontSize="14"
+                       TextColor="{StaticResource TextSecondary}"/>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

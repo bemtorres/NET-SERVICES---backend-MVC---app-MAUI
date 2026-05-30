@@ -1,0 +1,86 @@
+@model IEnumerable<TiendaOnline.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:start;">
+    <div>
+        <h1>Productos</h1>
+        <p>Gestiona el catalogo de productos</p>
+    </div>
+    <a href="/Productos/Create" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nuevo producto
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Codigo</th>
+                        <th>Nombre</th>
+                        <th>Categoria</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th style="text-align:right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        var stockBadge = p.Stock > 20 ? "badge-success" : p.Stock > 5 ? "badge-warning" : "badge-danger";
+                        <tr>
+                            <td>
+                                @if (p.ImagenUrl != null)
+                                {
+                                    <img src="@p.ImagenUrl" class="product-img" alt="@p.Nombre" />
+                                }
+                                else
+                                {
+                                    <div class="product-img" style="background:var(--bg-hover);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:0.7rem;">IMG</div>
+                                }
+                            </td>
+                            <td><span class="badge badge-muted">@p.Codigo</span></td>
+                            <td><strong>@p.Nombre</strong></td>
+                            <td><span class="badge badge-info">@(p.Categoria ?? "-")</span></td>
+                            <td>$@p.Precio.ToString("N2")</td>
+                            <td><span class="badge @stockBadge">@p.Stock</span></td>
+                            <td style="text-align:right">
+                                <div class="btn-group" style="justify-content:flex-end;">
+                                    <a href="/Productos/Edit/@p.Id" class="btn btn-secondary btn-sm">Editar</a>
+                                    <a href="/Productos/Details/@p.Id" class="btn btn-secondary btn-sm">Ver</a>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="confirmarEliminar('@p.Nombre', '/Productos/Delete/@p.Id')">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function confirmarEliminar(nombre, url) {
+        showConfirmModal(
+            'Eliminar producto',
+            `Se eliminara "${nombre}" permanentemente.`,
+            () => {
+                const token = document.querySelector('#antiforgeryForm input[name="__RequestVerificationToken"]').value;
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = url;
+                form.innerHTML = '<input type="hidden" name="__RequestVerificationToken" value="' + token + '">';
+                document.body.appendChild(form);
+                form.submit();
+            }
+        );
+    }
+</script>
+}

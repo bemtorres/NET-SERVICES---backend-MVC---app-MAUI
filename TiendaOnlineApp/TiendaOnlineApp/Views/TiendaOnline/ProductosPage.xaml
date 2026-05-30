@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.Views.TiendaOnline.ProductosPage"
+             Title="Productos"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <SearchBar Placeholder="Buscar productos..."
+                   Text="{Binding SearchText, Mode=TwoWay}"
+                   BackgroundColor="{StaticResource Surface}"
+                   TextColor="{StaticResource TextPrimary}"
+                   PlaceholderColor="{StaticResource Gray300}"
+                   Grid.Row="0"
+                   Margin="15,10"/>
+
+        <CollectionView ItemsSource="{Binding Productos}"
+                        Grid.Row="1"
+                        Margin="15,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <Frame BackgroundColor="{StaticResource PastelBlue}"
+                       CornerRadius="12"
+                       Padding="15"
+                       Margin="0,5"
+                       HasShadow="False"
+                       BorderColor="Transparent">
+                    <Label Text="Catalogo de Productos"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+                </Frame>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="{StaticResource White}"
+                           CornerRadius="14"
+                           Padding="14"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="12">
+                            <Frame BackgroundColor="{StaticResource PastelYellow}"
+                                   CornerRadius="12"
+                                   Padding="0"
+                                   HasShadow="False"
+                                   BorderColor="Transparent"
+                                   WidthRequest="60"
+                                   HeightRequest="60">
+                                <Label Text="&#x1F4E6;"
+                                       FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                <Label Text="{Binding Nombre}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"/>
+                                <Label Text="{Binding Categoria}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}"/>
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="{Binding Precio, StringFormat='${0:F2}'}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Primary}"/>
+                                    <Label Text="{Binding Stock, StringFormat='{0} en stock'}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextLight}"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="2">
+                                <Frame BackgroundColor="{StaticResource Surface}"
+                                       CornerRadius="8"
+                                       Padding="8,4"
+                                       HasShadow="False"
+                                       BorderColor="Transparent">
+                                    <Label Text="{Binding Codigo}"
+                                           FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource Primary}"
+                                   HeightRequest="40"/>
+            </CollectionView.Footer>
+        </CollectionView>
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource Primary}"
+                           Grid.Row="0"
+                           Grid.RowSpan="2"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+    </Grid>
+
+</ContentPage>

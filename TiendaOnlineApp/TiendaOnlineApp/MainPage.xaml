@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.MainPage"
+             Title="Mi Tienda"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Bienvenido"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Selecciona un proyecto"
+                   FontSize="16"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalOptions="Center"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+
+                <!-- Tienda Online Card -->
+                <Frame BackgroundColor="{StaticResource PastelBlue}"
+                       CornerRadius="20"
+                       Padding="25"
+                       HasShadow="True"
+                       BorderColor="Transparent"
+                       Grid.ColumnSpan="2">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTiendaTapped"/>
+                    </Frame.GestureRecognizers>
+                    <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                        <Frame BackgroundColor="{StaticResource White}"
+                               CornerRadius="15"
+                               Padding="12"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="55"
+                               HeightRequest="55">
+                            <Label Text="&#x1F6D2;"
+                                   FontSize="26"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                            <Label Text="Tienda Online"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Label Text="Productos, pedidos y gestion de la tienda"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="&#x276F;"
+                               FontSize="20"
+                               TextColor="{StaticResource Gray300}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Rick & Morty Card -->
+                <Frame BackgroundColor="{StaticResource PastelPurple}"
+                       CornerRadius="20"
+                       Padding="25"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRickAndMortyTapped"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="12">
+                        <Frame BackgroundColor="{StaticResource White}"
+                               CornerRadius="15"
+                               Padding="12"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="55"
+                               HeightRequest="55"
+                               HorizontalOptions="Center">
+                            <Label Text="&#x1F9D1;&#x200D;&#x1F680;"
+                                   FontSize="26"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <Label Text="Rick &amp; Morty"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Personajes, episodios y mas"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Pokemon Card -->
+                <Frame BackgroundColor="{StaticResource PastelYellow}"
+                       CornerRadius="20"
+                       Padding="25"
+                       HasShadow="True"
+                       BorderColor="Transparent"
+                       Grid.Column="1">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPokemonTapped"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="12">
+                        <Frame BackgroundColor="{StaticResource White}"
+                               CornerRadius="15"
+                               Padding="12"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="55"
+                               HeightRequest="55"
+                               HorizontalOptions="Center">
+                            <Label Text="&#x26A1;"
+                                   FontSize="26"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <Label Text="Pokedex"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Todos los Pokemon con cries"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,5"/>
+
+            <Label Text="Proyectos disponibles"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"/>
+
+            <VerticalStackLayout Spacing="12">
+
+                <!-- Tienda Online List Item -->
+                <Frame BackgroundColor="{StaticResource White}"
+                       CornerRadius="16"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTiendaTapped"/>
+                    </Frame.GestureRecognizers>
+                    <Grid ColumnDefinitions="55,*,40" ColumnSpacing="12">
+                        <Frame BackgroundColor="{StaticResource PastelBlue}"
+                               CornerRadius="28"
+                               Padding="0"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="55"
+                               HeightRequest="55">
+                            <Label Text="&#x1F6D2;"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                            <Label Text="Tienda Online"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Label Text="Conexion con la API de la tienda"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="&#x276F;"
+                               FontSize="20"
+                               TextColor="{StaticResource Gray300}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Rick & Morty List Item -->
+                <Frame BackgroundColor="{StaticResource White}"
+                       CornerRadius="16"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRickAndMortyTapped"/>
+                    </Frame.GestureRecognizers>
+                    <Grid ColumnDefinitions="55,*,40" ColumnSpacing="12">
+                        <Frame BackgroundColor="{StaticResource PastelGreen}"
+                               CornerRadius="28"
+                               Padding="0"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="55"
+                               HeightRequest="55">
+                            <Label Text="&#x1F9D1;&#x200D;&#x1F680;"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                            <Label Text="Rick &amp; Morty"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Label Text="Explora personajes y episodios"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="&#x276F;"
+                               FontSize="20"
+                               TextColor="{StaticResource Gray300}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Pokemon List Item -->
+                <Frame BackgroundColor="{StaticResource White}"
+                       CornerRadius="16"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPokemonTapped"/>
+                    </Frame.GestureRecognizers>
+                    <Grid ColumnDefinitions="55,*,40" ColumnSpacing="12">
+                        <Frame BackgroundColor="{StaticResource PastelOrange}"
+                               CornerRadius="28"
+                               Padding="0"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="55"
+                               HeightRequest="55">
+                            <Label Text="&#x26A1;"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                            <Label Text="Pokedex"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Label Text="Busca Pokemon y escucha sus cries"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="&#x276F;"
+                               FontSize="20"
+                               TextColor="{StaticResource Gray300}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

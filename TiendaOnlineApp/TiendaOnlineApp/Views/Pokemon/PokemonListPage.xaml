@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.Views.Pokemon.PokemonListPage"
+             Title="Pokedex"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+        <SearchBar x:Name="SearchBar"
+                   Placeholder="Search Pokemon..."
+                   SearchCommand="{Binding SearchCommand}"
+                   Text="{Binding SearchText, Mode=TwoWay}"
+                   BackgroundColor="{StaticResource Surface}"
+                   TextColor="{StaticResource TextPrimary}"
+                   PlaceholderColor="{StaticResource Gray300}"
+                   Grid.Row="0"
+                   Margin="15,10"/>
+
+        <CollectionView x:Name="PokemonCollection"
+                        Grid.Row="1"
+                        ItemsSource="{Binding Pokemon}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnPokemonSelected"
+                        RemainingItemsThreshold="5"
+                        RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
+                        Margin="15,0">
+            <CollectionView.Header>
+                <Frame BackgroundColor="{StaticResource PastelYellow}"
+                       CornerRadius="12"
+                       Padding="15"
+                       Margin="0,5"
+                       HasShadow="False"
+                       BorderColor="Transparent">
+                    <Label Text="Pokedex"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+                </Frame>
+            </CollectionView.Header>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="{StaticResource White}"
+                           CornerRadius="16"
+                           Padding="14"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        <Grid ColumnDefinitions="70,*,Auto" ColumnSpacing="14">
+                            <Frame BackgroundColor="{StaticResource PastelYellow}"
+                                   CornerRadius="35"
+                                   Padding="0"
+                                   HasShadow="False"
+                                   BorderColor="Transparent"
+                                   IsClippedToBounds="True"
+                                   WidthRequest="70"
+                                   HeightRequest="70">
+                                <Image Source="{Binding ImageUrl}"
+                                       WidthRequest="65"
+                                       HeightRequest="65"
+                                       Aspect="AspectFill"/>
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                <Label Text="{Binding Id}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextLight}"/>
+                                <Label Text="{Binding Name}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2"
+                                   Text="&#x276F;"
+                                   FontSize="18"
+                                   TextColor="{StaticResource Gray300}"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource Primary}"
+                                   HeightRequest="40"/>
+            </CollectionView.Footer>
+        </CollectionView>
+
+        <ActivityIndicator x:Name="LoadingIndicator"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource Primary}"
+                           Grid.Row="0"
+                           Grid.RowSpan="2"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+    </Grid>
+
+</ContentPage>

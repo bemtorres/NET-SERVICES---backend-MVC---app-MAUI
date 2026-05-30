@@ -1,0 +1,148 @@
+@model TiendaOnline.Models.PedidoResponse
+
+@{
+    ViewData["Title"] = "Detalle Pedido";
+}
+
+@if (TempData["Toast"] != null)
+{
+    <div id="serverToast" data-message="@TempData["Toast"]" data-type="@TempData["ToastType"]" style="display:none;"></div>
+}
+
+<div class="page-header">
+    <h1>Detalle Pedido</h1>
+    <p>Informacion completa del pedido</p>
+</div>
+
+@{
+    var cls = Model.Estado == "Pagado" ? "badge-success" : Model.Estado == "Pendiente" ? "badge-warning" : "badge-danger";
+}
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;">
+    <div>
+        <div class="card" style="margin-bottom:1rem;">
+            <div class="card-header">
+                <h3>Informacion del pedido</h3>
+                <span class="badge @cls" style="font-size:0.8rem;">@Model.Estado</span>
+            </div>
+            <div class="card-body">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Codigo Pedido</div>
+                        <div class="detail-value"><span class="badge badge-muted">@Model.CodigoPedido</span></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cliente</div>
+                        <div class="detail-value">@Model.NombreCliente</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Fecha Creacion</div>
+                        <div class="detail-value">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Fecha Pago</div>
+                        <div class="detail-value">@(Model.FechaPago?.ToString("dd/MM/yyyy HH:mm") ?? "Sin pago")</div>
+                    </div>
+                    @if (Model.NumeroTransaccion != null)
+                    {
+                        <div class="detail-item" style="grid-column:1/-1;">
+                            <div class="detail-label">Numero de Transaccion</div>
+                            <div class="detail-value" style="color:var(--success);font-size:1.1rem;">@Model.NumeroTransaccion</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3>Productos</h3></div>
+            <div class="card-body">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Codigo</th><th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var i in Model.Items)
+                            {
+                                <tr>
+                                    <td><span class="badge badge-muted">@i.CodigoProducto</span></td>
+                                    <td>@i.NombreProducto</td>
+                                    <td>$@i.PrecioUnitario.ToString("N2")</td>
+                                    <td>@i.Cantidad</td>
+                                    <td><strong>$@i.Subtotal.ToString("N2")</strong></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="card" style="margin-bottom:1rem;">
+            <div class="card-header"><h3>Resumen</h3></div>
+            <div class="card-body">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                    <span style="color:var(--text-muted);">Total</span>
+                    <span style="font-weight:600;font-size:1.1rem;">$@Model.Total.ToString("N2")</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                    <span style="color:var(--text-muted);">Pagado</span>
+                    <span style="color:var(--success);">$@Model.Pagado.ToString("N2")</span>
+                </div>
+                <div class="separator"></div>
+                <div style="display:flex;justify-content:space-between;">
+                    <span style="font-weight:600;">Falta por pagar</span>
+                    <span style="font-weight:700;font-size:1.2rem;color:@(Model.FaltaPorPagar > 0 ? "var(--warning)" : "var(--success)");">
+                        $@Model.FaltaPorPagar.ToString("N2")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Estado != "Pagado")
+        {
+            <div class="card">
+                <div class="card-header"><h3>Realizar pago</h3></div>
+                <div class="card-body">
+                    <form asp-controller="Pedidos" asp-action="Pay" asp-route-id="@Model.CodigoPedido" method="post" id="payForm">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <label class="form-label">Monto a pagar</label>
+                            <input type="number" name="monto" class="form-control" step="0.01" min="0.01" max="@Model.FaltaPorPagar" value="@Model.FaltaPorPagar" />
+                            <span class="form-text">Maximo: $@Model.FaltaPorPagar.ToString("N2")</span>
+                        </div>
+                        <button type="button" class="btn btn-success" style="width:100%;" onclick="confirmarPago(@Model.FaltaPorPagar)">Pagar</button>
+                    </form>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-body" style="text-align:center;">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">&#10003;</div>
+                    <h3 style="margin-bottom:0.25rem;">Pedido Pagado</h3>
+                    <p style="color:var(--text-muted);font-size:0.85rem;">Listo para entrega</p>
+                </div>
+            </div>
+        }
+
+        <a href="/Pedidos" class="btn btn-secondary" style="width:100%;margin-top:0.5rem;">Volver a pedidos</a>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function confirmarPago(max) {
+        showConfirmModal(
+            'Confirmar pago',
+            'Se procesara el pago de este pedido.',
+            () => document.getElementById('payForm').submit(),
+            { danger: false, confirmText: 'Pagar' }
+        );
+    }
+</script>
+}

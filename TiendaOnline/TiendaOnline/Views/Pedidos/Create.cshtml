@@ -1,0 +1,167 @@
+@{
+    ViewData["Title"] = "Nuevo Pedido";
+    var productos = ViewBag.Productos as List<TiendaOnline.Models.Producto>;
+    var usuarios = ViewBag.Usuarios as List<TiendaOnline.Models.Usuario>;
+}
+
+<div class="page-header">
+    <h1>Nuevo Pedido</h1>
+    <p>Selecciona productos y cantidades para crear un pedido</p>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;">
+    <div class="card">
+        <div class="card-header"><h3>Productos disponibles</h3></div>
+        <div class="card-body">
+            <div class="form-group">
+                <input type="text" id="search" class="form-control" placeholder="Buscar por codigo o nombre..." />
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Codigo</th><th>Nombre</th><th>Precio</th><th>Stock</th><th></th></tr>
+                    </thead>
+                    <tbody id="products-list">
+                        @foreach (var p in productos!)
+                        {
+                            <tr data-codigo="@p.Codigo" data-nombre="@p.Nombre" data-precio="@p.Precio" data-stock="@p.Stock">
+                                <td><span class="badge badge-muted">@p.Codigo</span></td>
+                                <td style="font-size:0.8rem;">@p.Nombre</td>
+                                <td>$@p.Precio.ToString("N2")</td>
+                                <td><span class="badge @(p.Stock > 10 ? "badge-success" : "badge-warning")">@p.Stock</span></td>
+                                <td><button type="button" onclick="addToCart(this)" class="btn btn-secondary btn-sm btn-icon">+</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <form asp-controller="Pedidos" asp-action="Create" method="post" id="pedidoForm">
+            @Html.AntiForgeryToken()
+            <div class="card">
+                <div class="card-header"><h3>Carrito</h3></div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Cliente *</label>
+                        <select name="UsuarioId" class="form-control" required id="usuarioSelect">
+                            @foreach (var u in usuarios!)
+                            {
+                                <option value="@u.Id">@u.Nombre @u.Apellido (@u.Email)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="separator"></div>
+                    <div id="cart-items">
+                        <div class="empty-state"><p>Agrega productos al carrito</p></div>
+                    </div>
+                    <div class="separator"></div>
+                    <div style="display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem;">
+                        <span>Total:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    <div style="margin-top:1rem;">
+                        <button type="submit" class="btn btn-primary" style="width:100%;" id="btn-submit" disabled>Crear Pedido</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    let carrito = [];
+
+    function addToCart(btn) {
+        const row = btn.closest('tr');
+        const codigo = row.dataset.codigo;
+        const nombre = row.dataset.nombre;
+        const precio = parseFloat(row.dataset.precio);
+        const stock = parseInt(row.dataset.stock);
+
+        const existing = carrito.find(i => i.codigo === codigo);
+        if (existing) {
+            if (existing.cantidad >= stock) return;
+            existing.cantidad++;
+        } else {
+            carrito.push({ codigo, nombre, precio, cantidad: 1, maxStock: stock });
+        }
+        renderCart();
+    }
+
+    function removeFromCart(codigo) {
+        carrito = carrito.filter(i => i.codigo !== codigo);
+        renderCart();
+    }
+
+    function updateQty(codigo, delta) {
+        const item = carrito.find(i => i.codigo === codigo);
+        if (!item) return;
+        item.cantidad += delta;
+        if (item.cantidad <= 0) { removeFromCart(codigo); return; }
+        if (item.cantidad > item.maxStock) item.cantidad = item.maxStock;
+        renderCart();
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items');
+        const form = document.getElementById('pedidoForm');
+
+        // Remove old hidden inputs
+        form.querySelectorAll('input[name="Items"]').forEach(el => el.remove());
+
+        if (carrito.length === 0) {
+            container.innerHTML = '<div class="empty-state"><p>Agrega productos al carrito</p></div>';
+            document.getElementById('cart-total').textContent = '$0.00';
+            document.getElementById('btn-submit').disabled = true;
+            return;
+        }
+
+        container.innerHTML = carrito.map(i => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+                <div>
+                    <div style="font-size:0.85rem;font-weight:500;">${i.nombre}</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">$${i.precio.toLocaleString('es-MX')} c/u</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                    <button type="button" onclick="updateQty('${i.codigo}', -1)" class="btn btn-secondary btn-sm btn-icon">-</button>
+                    <span style="min-width:24px;text-align:center;font-weight:500;">${i.cantidad}</span>
+                    <button type="button" onclick="updateQty('${i.codigo}', 1)" class="btn btn-secondary btn-sm btn-icon">+</button>
+                    <button type="button" onclick="removeFromCart('${i.codigo}')" class="btn btn-danger btn-sm btn-icon" style="margin-left:0.25rem;">x</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Add hidden inputs for form submission
+        carrito.forEach((item, index) => {
+            const inputCodigo = document.createElement('input');
+            inputCodigo.type = 'hidden';
+            inputCodigo.name = `Items[${index}].CodigoProducto`;
+            inputCodigo.value = item.codigo;
+            form.appendChild(inputCodigo);
+
+            const inputCantidad = document.createElement('input');
+            inputCantidad.type = 'hidden';
+            inputCantidad.name = `Items[${index}].Cantidad`;
+            inputCantidad.value = item.cantidad;
+            form.appendChild(inputCantidad);
+        });
+
+        const total = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
+        document.getElementById('cart-total').textContent = '$' + total.toLocaleString('es-MX', {minimumFractionDigits:2});
+        document.getElementById('btn-submit').disabled = false;
+    }
+
+    document.getElementById('search').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('#products-list tr').forEach(row => {
+            const codigo = (row.dataset.codigo || '').toLowerCase();
+            const nombre = (row.dataset.nombre || '').toLowerCase();
+            row.style.display = (codigo.includes(q) || nombre.includes(q)) ? '' : 'none';
+        });
+    });
+</script>
+}

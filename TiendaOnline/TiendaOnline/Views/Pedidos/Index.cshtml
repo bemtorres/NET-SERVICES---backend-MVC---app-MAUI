@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:start;">
+    <div>
+        <h1>Pedidos</h1>
+        <p>Gestiona los pedidos de la tienda</p>
+    </div>
+    <a href="/Pedidos/Create" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nuevo pedido
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Codigo</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th>Pagado</th>
+                        <th>Falta</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th style="text-align:right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8" style="text-align:center;color:var(--text-dim);padding:2rem;">No hay pedidos registrados</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var p in Model)
+                        {
+                            var cls = p.Estado == "Pagado" ? "badge-success" : p.Estado == "Pendiente" ? "badge-warning" : "badge-danger";
+                            <tr>
+                                <td><span class="badge badge-muted">@p.CodigoPedido</span></td>
+                                <td>@p.NombreCliente</td>
+                                <td><strong>$@p.Total.ToString("N2")</strong></td>
+                                <td>$@p.Pagado.ToString("N2")</td>
+                                <td style="color:@(p.FaltaPorPagar > 0 ? "var(--warning)" : "var(--success)")">$@p.FaltaPorPagar.ToString("N2")</td>
+                                <td><span class="badge @cls">@p.Estado</span></td>
+                                <td style="color:var(--text-muted);font-size:0.8rem;">@p.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                                <td style="text-align:right">
+                                    <div class="btn-group" style="justify-content:flex-end;">
+                                        <a href="/Pedidos/Details/@p.CodigoPedido" class="btn btn-secondary btn-sm">Ver</a>
+                                        @if (p.Estado != "Pagado")
+                                        {
+                                            <a href="/Pedidos/Details/@p.CodigoPedido" class="btn btn-success btn-sm">Pagar</a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

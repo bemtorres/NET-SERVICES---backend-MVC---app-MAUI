@@ -1,0 +1,91 @@
+@model IEnumerable<TiendaOnline.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:start;">
+    <div>
+        <h1>Usuarios</h1>
+        <p>Gestiona los clientes registrados</p>
+    </div>
+    <a href="/Usuarios/Create" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nuevo usuario
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Avatar</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Telefono</th>
+                        <th>Estado</th>
+                        <th style="text-align:right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (u.AvatarUrl != null)
+                                {
+                                    <img src="@u.AvatarUrl" class="avatar" />
+                                }
+                                else
+                                {
+                                    <div class="avatar" style="background:var(--bg-hover);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:0.65rem;">@u.Nombre[0]@u.Apellido[0]</div>
+                                }
+                            </td>
+                            <td><strong>@u.Nombre @u.Apellido</strong></td>
+                            <td>@u.Email</td>
+                            <td>@u.Telefono</td>
+                            <td>
+                                @if (u.Activo)
+                                {
+                                    <span class="badge badge-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-danger">Inactivo</span>
+                                }
+                            </td>
+                            <td style="text-align:right">
+                                <div class="btn-group" style="justify-content:flex-end;">
+                                    <a href="/Usuarios/Edit/@u.Id" class="btn btn-secondary btn-sm">Editar</a>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="confirmarEliminar('@u.Nombre @u.Apellido', '/Usuarios/Delete/@u.Id')">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function confirmarEliminar(nombre, url) {
+        showConfirmModal(
+            'Eliminar usuario',
+            `Se eliminara a "${nombre}" permanentemente.`,
+            () => {
+                const token = document.querySelector('#antiforgeryForm input[name="__RequestVerificationToken"]').value;
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = url;
+                form.innerHTML = '<input type="hidden" name="__RequestVerificationToken" value="' + token + '">';
+                document.body.appendChild(form);
+                form.submit();
+            }
+        );
+    }
+</script>
+}

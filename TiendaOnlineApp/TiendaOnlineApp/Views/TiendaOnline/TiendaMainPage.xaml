@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiendaOnlineApp.Views.TiendaOnline.TiendaMainPage"
+             Title="Tienda Online"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Tienda Online"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"/>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource Primary}"
+                               HorizontalOptions="Center"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12"
+                   IsVisible="{Binding IsConnected}">
+
+                <!-- Productos Card -->
+                <Frame BackgroundColor="{StaticResource PastelBlue}"
+                       CornerRadius="16"
+                       Padding="20"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProductosTapped"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="&#x1F4E6;"
+                               FontSize="30"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TotalProductos}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Productos"
+                               FontSize="14"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Pedidos Card -->
+                <Frame BackgroundColor="{StaticResource PastelGreen}"
+                       CornerRadius="16"
+                       Padding="20"
+                       HasShadow="True"
+                       BorderColor="Transparent"
+                       Grid.Column="1">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPedidosTapped"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="&#x1F4CB;"
+                               FontSize="30"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TotalPedidos}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Pedidos"
+                               FontSize="14"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <!-- Quick Actions -->
+            <VerticalStackLayout Spacing="10" IsVisible="{Binding IsConnected}">
+
+                <Label Text="Acciones rapidas"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"/>
+
+                <Frame BackgroundColor="{StaticResource White}"
+                       CornerRadius="14"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProductosTapped"/>
+                    </Frame.GestureRecognizers>
+                    <Grid ColumnDefinitions="45,*,30" ColumnSpacing="12">
+                        <Frame BackgroundColor="{StaticResource PastelPurple}"
+                               CornerRadius="12"
+                               Padding="0"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="45"
+                               HeightRequest="45">
+                            <Label Text="&#x1F4E6;"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Ver Productos"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Label Text="Explora todo el catalogo"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="&#x276F;" FontSize="16"
+                               TextColor="{StaticResource Gray300}" VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <Frame BackgroundColor="{StaticResource White}"
+                       CornerRadius="14"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPedidosTapped"/>
+                    </Frame.GestureRecognizers>
+                    <Grid ColumnDefinitions="45,*,30" ColumnSpacing="12">
+                        <Frame BackgroundColor="{StaticResource PastelOrange}"
+                               CornerRadius="12"
+                               Padding="0"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               WidthRequest="45"
+                               HeightRequest="45">
+                            <Label Text="&#x1F4CB;"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Ver Pedidos"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Label Text="Historial de pedidos"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="&#x276F;" FontSize="16"
+                               TextColor="{StaticResource Gray300}" VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

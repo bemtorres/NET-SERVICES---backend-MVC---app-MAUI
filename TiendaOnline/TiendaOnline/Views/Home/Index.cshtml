@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Vista general de tu tienda</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Productos</div>
+        <div class="stat-value">@ViewBag.TotalProductos</div>
+        <div class="stat-detail">en catalogo</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Usuarios</div>
+        <div class="stat-value">@ViewBag.TotalUsuarios</div>
+        <div class="stat-detail">registrados</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Pedidos</div>
+        <div class="stat-value">@ViewBag.TotalPedidos</div>
+        <div class="stat-detail">total</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Ingresos</div>
+        <div class="stat-value">$@(((decimal)ViewBag.TotalIngresos).ToString("N2"))</div>
+        <div class="stat-detail">pagados</div>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+    <div class="card">
+        <div class="card-header">
+            <h3>Productos recientes</h3>
+            <a href="/Productos" class="btn btn-secondary btn-sm">Ver todos</a>
+        </div>
+        <div class="card-body">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Codigo</th><th>Nombre</th><th>Precio</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in (List<Producto>)ViewBag.Productos)
+                        {
+                            <tr>
+                                <td><span class="badge badge-muted">@p.Codigo</span></td>
+                                <td>@p.Nombre</td>
+                                <td>$@p.Precio.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Ultimos pedidos</h3>
+            <a href="/Pedidos" class="btn btn-secondary btn-sm">Ver todos</a>
+        </div>
+        <div class="card-body">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Codigo</th><th>Total</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Pedidos.Count == 0)
+                        {
+                            <tr><td colspan="3" style="text-align:center;color:var(--text-dim)">Sin pedidos aun</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var p in (List<Pedido>)ViewBag.Pedidos)
+                            {
+                                var cls = p.Estado == EstadoPedido.Pagado ? "badge-success" : p.Estado == EstadoPedido.Pendiente ? "badge-warning" : "badge-danger";
+                                <tr>
+                                    <td><span class="badge badge-muted">@p.CodigoPedido</span></td>
+                                    <td>$@p.Total.ToString("N2")</td>
+                                    <td><span class="badge @cls">@p.Estado</span></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

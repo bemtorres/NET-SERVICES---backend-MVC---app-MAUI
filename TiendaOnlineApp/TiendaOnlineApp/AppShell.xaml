@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TiendaOnlineApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TiendaOnlineApp"
+    xmlns:rickandmorty="clr-namespace:TiendaOnlineApp.Views.RickAndMorty"
+    xmlns:pokemon="clr-namespace:TiendaOnlineApp.Views.Pokemon"
+    xmlns:tienda="clr-namespace:TiendaOnlineApp.Views.TiendaOnline"
+    Title="TiendaOnlineApp"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="Home"
+            Icon="{OnPlatform iOS='home'}"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="Tienda"
+            Icon="{OnPlatform iOS='cart'}"
+            ContentTemplate="{DataTemplate tienda:TiendaMainPage}"
+            Route="TiendaMainPage" />
+
+        <ShellContent
+            Title="Rick &amp; Morty"
+            Icon="{OnPlatform iOS='person.3'}"
+            ContentTemplate="{DataTemplate rickandmorty:CharacterListPage}"
+            Route="CharacterListPage" />
+
+        <ShellContent
+            Title="Pokedex"
+            Icon="{OnPlatform iOS='sparkles'}"
+            ContentTemplate="{DataTemplate pokemon:PokemonListPage}"
+            Route="PokemonListPage" />
+    </TabBar>
+
+</Shell>
