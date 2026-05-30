@@ -2,6 +2,17 @@
 
 Sistema completo de tienda online con backend ASP.NET Core y frontend mobile en .NET MAUI.
 
+## Capturas del Sistema
+
+### Tienda Online
+![Tienda Online](imgTienda.jpg)
+
+### Rick & Morty
+![Rick & Morty](imgrick.jpg)
+
+### Pokedex
+![Pokedex](imgpoke.jpg)
+
 ## Arquitectura del Sistema
 
 ```
@@ -98,6 +109,9 @@ Proyecto mvc - mobile/
 │       │   └── TiendaOnline/        # Vistas Tienda local
 │       └── Services/                # Servicios HTTP
 │
+├── imgTienda.jpg                    # Captura modulo Tienda
+├── imgrick.jpg                      # Captura modulo Rick & Morty
+├── imgpoke.jpg                      # Captura modulo Pokedex
 ├── README.md                        # Este archivo
 ├── README-TiendaOnline.md           # Documentacion backend
 ├── README-TiendaOnlineApp.md        # Documentacion frontend

@@ -68,18 +68,24 @@ TiendaOnlineApp/
 - Navegacion por taps
 
 ### 2. Tienda Online
+![Tienda Online](../imgTienda.jpg)
+
 - Conexion con la API local (`localhost:5150`)
 - Lista de productos con busqueda
 - Historial de pedidos
 - Modal de error cuando el servidor no esta disponible
 
 ### 3. Rick & Morty
+![Rick & Morty](../imgrick.jpg)
+
 - Lista de personajes con scroll infinito
 - Busqueda por nombre y especie
 - Detalle con imagen, status, origen, episodios
 - Consumo de: `https://rickandmortyapi.com/api`
 
 ### 4. Pokedex
+![Pokedex](../imgpoke.jpg)
+
 - Lista de 1500+ Pokemon con scroll infinito
 - Busqueda por nombre
 - Detalle con stats, tipos, habilidades
